@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Telegram Manager</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    padding:40px;
+}
+
+h1{
+    color:#0d6efd;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:10px;
+    box-shadow:0 0 10px #ddd;
+}
+
+button{
+    padding:8px 15px;
+    cursor:pointer;
+    margin:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td,th{
+    border:1px solid #ddd;
+    padding:10px;
+}
+#accounts td {
+    color: #222 !important;
+}
+
+#accounts td:nth-child(2) {
+    color: #222 !important;
+    font-weight: 600;
+}
+
+#accounts td:nth-child(4) {
+    color: #198754 !important;
+    font-weight: 700;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Telegram Manager Dashboard</h1>
+
+<div class="card">
+<h2>Total Accounts</h2>
+
+<h1 id="count">0</h1>
+</div>
+
+<div class="card">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Phone</th>
+
+<th>Session</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="accounts">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+async function loadAccounts(){
+
+let res=await fetch("/accounts/");
+
+let data=await res.json();
+
+document.getElementById("count").innerHTML=data.length;
+
+let html="";
+
+data.forEach(acc=>{
+
+html+=`
+
+<tr>
+
+<td>${acc.id}</td>
+
+<td>${acc.phone}</td>
+
+<td>${acc.session_name}</td>
+
+<td>${acc.status}</td>
+
+</tr>
+
+;`
+
+});
+
+document.getElementById("accounts").innerHTML=html;
+
+}
+
+loadAccounts();
+
+</script>
+
+</body>
+
+</html>
