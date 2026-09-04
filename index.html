@@ -1,0 +1,6235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Telegram Manager Pro</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+
+        body {
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #111827,
+                    #1e293b
+                );
+
+            background-size: 400% 400%;
+
+            animation: backgroundAnimation 15s ease infinite;
+
+            color: white;
+
+            overflow-x: hidden;
+        }
+
+
+        @keyframes backgroundAnimation {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+
+        }
+
+
+        /* =========================
+           SCROLLBAR
+        ========================= */
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2563eb;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        
+
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 240px;
+            height: 100vh;
+
+            background: rgba(17, 24, 39, 0.75);
+
+            backdrop-filter: blur(18px);
+
+            border-right:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            padding: 30px;
+
+            overflow-y: auto;
+
+            z-index: 1000;
+        }
+
+
+        .logo {
+
+            font-size: 27px;
+
+            font-weight: bold;
+
+            color: #38bdf8;
+
+            margin-bottom: 40px;
+
+            white-space: nowrap;
+        }
+
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+
+        .sidebar a {
+
+            display: block;
+
+            padding: 14px 15px;
+
+            margin-bottom: 10px;
+
+            border-radius: 14px;
+
+            text-decoration: none;
+
+            color: #6180A7;
+
+            transition: 0.3s;
+
+            font-size: 16px;
+        }
+
+
+        .sidebar a:hover {
+
+            background: #2563eb;
+
+            transform: translateX(7px);
+
+            color: white;
+        }
+
+
+        .sidebar a i {
+
+            width: 28px;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+.main {
+    margin-left: 240px !important;
+    width: calc(100% - 240px) !important;
+
+    min-height: 100vh;
+
+    padding: 25px;
+    box-sizing: border-box;
+
+    position: relative;
+
+    overflow-x: hidden;
+}
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar-custom {
+
+            background: rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(20px);
+
+            border-radius: 20px;
+
+            padding: 20px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+
+        .search-box {
+
+            width: 380px;
+
+            background: #1e293b;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            color: white;
+        }
+
+
+        .search-box::placeholder {
+            color: #94a3b8;
+        }
+
+
+        .search-box:focus {
+outline: none;
+
+            box-shadow:
+                0 0 15px #2563eb;
+        }
+
+
+        .profile {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .profile img {
+
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+
+            border:
+                3px solid #2563eb;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(220px, 1fr)
+                );
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .card-box {
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(20px);
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            transition: 0.3s;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .card-box:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 40px
+                rgba(37, 99, 235, 0.35);
+        }
+
+
+        .card-icon {
+
+            font-size: 38px;
+
+            position: absolute;
+
+            right: 20px;
+            top: 20px;
+
+            opacity: 0.25;
+        }
+
+
+        .card-box h6 {
+
+            color: #94a3b8;
+
+            margin-bottom: 15px;
+        }
+
+
+        .card-box h2 {
+
+            font-size: 34px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           CHART BOX
+        ========================= */
+
+        .chart-box {
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(20px);
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            margin-bottom: 25px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+        }
+
+
+        .chart-container {
+
+            position: relative;
+
+            height: 330px;
+
+            width: 100%;
+        }
+
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-box {
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(20px);
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            margin-top: 25px;
+        }
+
+
+        .table {
+
+            color: white !important;
+        }
+
+
+        .table th,
+        .table td {
+
+            color: white !important;
+
+            vertical-align: middle;
+        }
+
+
+        .table thead {
+
+            background: #2563eb;
+        }
+
+
+        .table tbody tr:hover {
+
+            background:
+                rgba(255, 255, 255, 0.08);
+        }
+
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .badge-connected {
+
+            background: #16a34a;
+
+            padding: 8px 16px;
+
+            border-radius: 30px;
+
+            font-size: 13px;
+
+            display: inline-block;
+        }
+
+
+        .badge-offline {
+
+            background: #dc2626;
+
+            padding: 8px 16px;
+
+            border-radius: 30px;
+
+            font-size: 13px;
+
+            display: inline-block;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+
+            margin-top: 40px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            padding-bottom: 30px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 992px) {
+
+            .sidebar {
+
+                width: 220px;
+            }
+
+            .main {
+
+                margin-left: 220px;
+            }
+
+            .search-box {
+
+                width: 250px;
+            }
+        }
+@media (max-width: 768px) {
+
+            .sidebar {
+
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+
+                border-right: none;
+            }
+
+            .main {
+
+                margin-left: 0;
+
+                padding: 15px;
+            }
+
+            .navbar-custom {
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .search-box {
+
+                width: 100%;
+            }
+
+            .profile {
+
+                justify-content: center;
+            }
+        }
+
+     /* =========================
+   TELEGRAM ACCOUNTS TABLE
+   ========================= */
+
+#accounts,
+#accounts table {
+    color: #FFFAFA !important;
+}
+
+#accounts table thead th,
+#accounts th {
+    color: #010101 !important;
+    font-weight: 700 !important;
+}
+
+#accounts table tbody td,
+#accounts td {
+    color: #000000 !important;
+    font-weight: 600 !important;
+}
+
+/* ID / Phone / Session */
+#accounts td:nth-child(1),
+#accounts td:nth-child(2),
+#accounts td:nth-child(3) {
+    color: #000000 !important;
+    font-weight: 600 !important;
+}
+
+/* Status */
+#accounts td:nth-child(4) {
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+/* Actions */
+#accounts td:last-child {
+    color: #000000 !important;
+}
+
+/* Account number / badges */
+#accounts .badge,
+#accounts .account-number,
+#accounts .account-count,
+#accounts span {
+    color: #000000 !important;
+}
+
+/* =========================================================
+   TELEGRAM MANAGER PRO - DASHBOARD UI
+   VISUAL ONLY - DOES NOT CHANGE JS OR API
+========================================================= */
+
+:root {
+    --tm-bg: #0b1120;
+    --tm-card: #111827;
+    --tm-card-light: #172033;
+    --tm-border: rgba(255,255,255,0.08);
+    --tm-text: #f8fafc;
+    --tm-muted: #94a3b8;
+    --tm-blue: #0ea5e9;
+    --tm-cyan: #06b6d4;
+    --tm-warning: #f59e0b;
+    --tm-success: #22c55e;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+body {
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(14,165,233,0.08),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #070b14,
+            #0b1120 50%,
+            #080d18
+        );
+
+    color: var(--tm-text);
+    min-height: 100vh;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main,
+.dashboard-content,
+.content,
+.container-fluid {
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* =========================
+   SECTION / CARD
+========================= */
+
+.chart-box {
+    position: relative;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-top: 22px;
+    padding: 26px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(23,32,51,0.96),
+            rgba(12,18,31,0.96)
+        );
+
+    border: 1px solid var(--tm-border);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.03);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* subtle top line */
+
+.chart-box::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--tm-blue),
+            var(--tm-cyan),
+            transparent
+        );
+
+    opacity: 0.8;
+}
+
+
+.chart-box:hover {
+    border-color: rgba(14,165,233,0.22);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,0.32);
+}
+
+
+/* =========================
+   HEADINGS
+========================= */
+
+.chart-box h3 {
+    color: #f8fafc;
+
+    font-size: 1.25rem;
+
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+
+.chart-box h4 {
+    color: #f8fafc;
+
+    font-size: 1.05rem;
+
+    font-weight: 650;
+}
+
+
+.chart-box h3 i,
+.chart-box h4 i {
+    margin-right: 8px;
+}
+
+
+/* =========================
+   FORM LABELS
+========================= */
+
+.form-label {
+    color: #cbd5e1;
+
+    font-size: 0.86rem;
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+
+.form-control,
+.form-select,
+textarea {
+    min-height: 44px;
+
+    background-color:
+        rgba(15,23,42,0.85) !important;
+
+    border: 1px solid
+        rgba(148,163,184,0.16) !important;
+
+    color: #f8fafc !important;
+
+    border-radius: 10px !important;
+
+    padding: 10px 13px;
+
+    box-shadow: none !important;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.form-control::placeholder {
+    color: #64748b !important;
+}
+
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus {
+
+    background-color:
+        rgba(15,23,42,0.98) !important;
+
+    border-color:
+        rgba(14,165,233,0.65) !important;
+
+    box-shadow:
+        0 0 0 3px rgba(14,165,233,0.10) !important;
+
+    outline: none;
+}
+
+
+/* SELECT */
+
+.form-select {
+    cursor: pointer;
+}
+
+
+/* =========================
+   SMALL DESCRIPTION
+========================= */
+
+.text-secondary {
+    color: #7f8ea3 !important;
+
+    font-size: 0.78rem;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.chart-box .btn {
+    min-height: 42px;
+
+    padding:
+        9px 20px;
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    border: none;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        filter 0.18s ease;
+}
+
+.chart-box .btn:hover {
+    transform: translateY(-1px);
+
+    filter: brightness(1.08);
+}
+
+
+.chart-box .btn:active {
+    transform: translateY(0);
+}
+
+
+/* SEND */
+
+#sendMessageBtn {
+    background:
+        linear-gradient(
+            135deg,
+            #0284c7,
+            #06b6d4
+        );
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(6,182,212,0.18);
+}
+
+
+/* JOIN */
+
+#joinGroupBtn {
+    background:
+        linear-gradient(
+            135deg,
+            #f59e0b,
+            #f97316
+        );
+
+    color: #111827;
+
+    box-shadow:
+        0 8px 20px rgba(245,158,11,0.16);
+}
+
+
+/* SEARCH */
+
+#searchMessagesBtn {
+    background:
+        linear-gradient(
+            135deg,
+            #0891b2,
+            #06b6d4
+        );
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(6,182,212,0.18);
+}
+
+
+/* EXTRACT */
+
+#extractLinksBtn {
+    background:
+        linear-gradient(
+            135deg,
+            #f59e0b,
+            #eab308
+        );
+
+    color: #111827;
+}
+
+
+/* =========================
+   BADGES
+========================= */
+
+.badge {
+    padding: 7px 12px;
+
+    font-size: 0.72rem;
+
+    font-weight: 700;
+}
+
+
+/* =========================
+   RESULT BOXES
+========================= */
+
+#messageResult,
+#joinResult,
+#searchResultMessage,
+#extractResultMessage {
+
+    margin-top: 15px;
+
+    border-radius: 10px;
+
+    border: 1px solid
+        rgba(255,255,255,0.08);
+
+}
+
+
+/* =========================
+   SEARCH RESULTS
+========================= */
+
+#searchResults {
+    margin-top: 20px;
+
+    padding-top: 10px;
+}
+
+
+#searchResultsList {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+#searchResultsList .card-box {
+
+    background:
+        rgba(15,23,42,0.65);
+
+    border: 1px solid
+        rgba(148,163,184,0.10);
+
+    border-radius: 12px;
+
+    padding: 16px;
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+#searchResultsList .card-box:hover {
+
+    border-color:
+        rgba(6,182,212,0.25);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   EXTRACT RESULTS
+========================= */
+
+#extractResults .card-box {
+
+    background:
+        rgba(15,23,42,0.65);
+
+    border:
+        1px solid
+        rgba(148,163,184,0.10);
+
+    border-radius: 12px;
+
+    padding: 18px;
+}
+
+
+/* =========================
+   HR
+========================= */
+
+.chart-box hr {
+
+    border: 0;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,0.07);
+
+    margin:
+        20px 0;
+}
+
+
+/* =========================
+   ROW SPACING
+========================= */
+
+.chart-box .row {
+    --bs-gutter-x: 18px;
+    --bs-gutter-y: 16px;
+}
+
+
+/* =========================
+   RECENT ACTIVITY
+========================= */
+
+#logs .chart-box {
+
+    height: 100%;
+}
+
+
+#logs .mb-3 {
+
+    padding: 10px 12px;
+
+    background:
+        rgba(255,255,255,0.025);
+
+    border-radius: 9px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.04);
+}
+
+
+/* =========================
+   SYSTEM STATUS
+========================= */
+
+#logs + .col-lg-6 .mb-3 {
+
+    padding-bottom: 10px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.05);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 992px) {
+
+    .chart-box {
+
+        padding: 20px;
+
+        border-radius: 15px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .chart-box {
+
+        margin-top: 16px;
+
+        padding: 17px;
+
+        border-radius: 13px;
+    }
+
+
+    .chart-box .btn {
+
+        width: 50%;
+    }
+
+
+    .badge {
+
+        display: none;
+    }
+
+}
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: #080d18;
+}
+
+
+::-webkit-scrollbar-thumb {
+    background: #263449;
+
+    border-radius: 10px;
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3b82a6;
+}
+
+/* =========================================================
+   TELEGRAM ACCOUNTS - SAME ALIGNMENT
+========================================================= */
+
+#accounts {
+    width: 50% !important;
+    max-width: 50% !important;
+
+    margin: 0 !important;
+    padding: 25px !important;
+
+    box-sizing: border-box !important;
+
+    position: relative !important;
+}
+
+
+/* Header: Telegram Accounts + Add Account */
+
+#accounts .accounts-header {
+    width: 50% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    margin-bottom: 20px !important;
+
+    padding: 0 !important;
+}
+
+
+/* Title */
+
+#accounts .accounts-header h2,
+#accounts .accounts-header h3 {
+    margin: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+
+    white-space: nowrap !important;
+}
+
+
+/* Add Account button */
+
+#accounts .accounts-header button {
+    margin: 0 !important;
+
+    flex-shrink: 0 !important;
+}
+
+
+/* Account table/card */
+
+#accounts .table-box,
+#accounts .accounts-table-box {
+    width: 50% !important;
+
+    max-width: 50% !important;
+
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* Table */
+
+#accounts table {
+    width: 70% !important;
+
+    margin: 0 !important;
+
+    table-layout: auto !important;
+}
+
+
+/* Prevent table from creating extra width */
+
+#accounts .table-responsive {
+    width: 50% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    overflow-x: auto !important;
+}
+
+
+/* =========================================================
+   EVERYTHING INSIDE ACCOUNTS USES SAME LEFT EDGE
+========================================================= */
+
+#accounts > * {
+    width: 50% !important;
+
+    max-width: 50% !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* Bootstrap rows inside accounts */
+
+#accounts .row {
+    width: 100% !important;
+
+    margin-left: 0 !important;
+
+    margin-right: 0 !important;
+}
+
+
+/* Remove Bootstrap column side padding */
+
+#accounts .row > [class*="col-"] {
+    padding-left: 0 !important;
+
+    padding-right: 0 !important;
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 400px) {
+
+    #accounts {
+        width: 50% !important;
+
+        margin-left: 0 !important;
+
+        margin-right: 0 !important;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    #accounts .accounts-header {
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        gap: 15px !important;
+    }
+
+    #accounts .accounts-header button {
+        width: 50% !important;
+    }
+/* =========================================================
+   TELEGRAM ACCOUNTS - SAME ALIGNMENT
+========================================================= */
+
+#accounts {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 0 !important;
+    padding: 25px !important;
+
+    box-sizing: border-box !important;
+
+    position: relative !important;
+}
+
+
+/* Header: Telegram Accounts + Add Account */
+
+#accounts .accounts-header {
+    width: 100% !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: space-between !important;
+
+    margin-bottom: 20px !important;
+
+    padding: 0 !important;
+}
+
+
+/* Title */
+
+#accounts .accounts-header h2,
+#accounts .accounts-header h3 {
+    margin: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 10px !important;
+
+    white-space: nowrap !important;
+}
+
+
+/* Add Account button */
+
+#accounts .accounts-header button {
+    margin: 0 !important;
+
+    flex-shrink: 0 !important;
+}
+
+
+/* Account table/card */
+
+#accounts .table-box,
+#accounts .accounts-table-box {
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* Table */
+
+#accounts table {
+    width: 100% !important;
+
+    margin: 0 !important;
+
+    table-layout: auto !important;
+}
+
+
+/* Prevent table from creating extra width */
+
+#accounts .table-responsive {
+    width: 50% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    overflow-x: auto !important;
+}
+
+
+/* =========================================================
+   EVERYTHING INSIDE ACCOUNTS USES SAME LEFT EDGE
+========================================================= */
+
+#accounts > * {
+    width: 50% !important;
+
+    max-width: 100% !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* Bootstrap rows inside accounts */
+
+#accounts .row {
+    width: 50% !important;
+
+    margin-left: 0 !important;
+
+    margin-right: 0 !important;
+}
+
+
+/* Remove Bootstrap column side padding */
+
+#accounts .row > [class*="col-"] {
+    padding-left: 0 !important;
+
+    padding-right: 0 !important;
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 600px) {
+
+    #accounts {
+        width: 50% !important;
+
+        margin-left: 0 !important;
+
+        margin-right: 0 !important;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    #accounts .accounts-header {
+        flex-direction: column !important;
+
+        align-items: stretch !important;
+
+        gap: 15px !important;
+    }
+
+    #accounts .accounts-header button {
+        width: 50% !important;
+    }
+
+}
+}
+
+
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================= -->
+    <div class="sidebar">
+
+        <div class="logo">
+            <i class="fa-brands fa-telegram"></i>
+            Telegram Manager
+        </div>
+
+        <a href="/dashboard">
+            <i class="fa-solid fa-chart-line"></i>
+            Dashboard
+        </a>
+
+        <a href="#accounts">
+            <i class="fa-solid fa-users"></i>
+            Accounts
+        </a>
+
+        <a href="#messages">
+            <i class="fa-solid fa-paper-plane"></i>
+            Messages
+        </a>
+
+        <a href="#auto-join">
+            <i class="fa-solid fa-user-plus"></i>
+            Auto Join
+        </a>
+
+        <a href="#search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search
+        </a>
+
+        <a href="#extract-links">
+            <i class="fa-solid fa-link"></i>
+            Extract Links
+        </a>
+
+        <a href="#statistics">
+            <i class="fa-solid fa-chart-column"></i>
+            Statistics
+        </a>
+
+        <a href="#logs">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Logs
+        </a>
+
+        <a href="#settings">
+            <i class="fa-solid fa-gear"></i>
+            Settings
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+    <div class="main">
+
+        <!-- =========================
+             NAVBAR
+        ========================= -->
+        <div class="navbar-custom">
+
+            <input
+                id="globalSearch"
+                class="search-box"
+                type="text"
+                placeholder="Search Accounts..."
+            >
+
+            <div class="profile">
+
+                <i class="fa-regular fa-bell fa-xl"></i>
+
+                <img
+                    src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff"
+                    alt="Admin"
+                >
+
+                <div>
+                    <b>Admin</b>
+                    <br>
+                    <small>System Administrator</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             DASHBOARD CARDS
+        ========================= -->
+        <div class="cards">
+
+            <!-- Total Accounts -->
+            <div class="card-box">
+
+                <i class="fa-solid fa-users card-icon text-info"></i>
+
+                <h6>Total Accounts</h6>
+
+                <h2>{{ total }}</h2>
+
+                <small class="text-secondary">
+                    Registered Telegram Accounts
+                </small>
+
+            </div>
+
+
+            <!-- Connected -->
+            <div class="card-box">
+
+                <i class="fa-solid fa-circle-check card-icon text-success"></i>
+
+                <h6>Connected</h6>
+
+                <h2>{{ connected }}</h2>
+
+                <small class="text-success">
+                    Currently Online
+                </small>
+
+            </div>
+
+
+            <!-- Disconnected -->
+            <div class="card-box">
+
+                <i class="fa-solid fa-circle-xmark card-icon text-danger"></i>
+
+                <h6>Disconnected</h6>
+
+                <h2>{{ disconnected }}</h2>
+
+                <small class="text-danger">
+                    Offline Accounts
+                </small>
+
+            </div>
+
+
+            <!-- Messages -->
+            <div class="card-box">
+
+                <i class="fa-solid fa-paper-plane card-icon text-primary"></i>
+
+                <h6>Messages</h6>
+
+                <h2>0</h2>
+
+                <small class="text-info">
+                    Sent Today
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             CHART + QUICK STATS
+        ========================= -->
+        <div class="row g-4">
+
+            <!-- ACCOUNTS CHART -->
+            <div class="col-lg-8">
+
+                <div class="chart-box">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="mb-0">
+                            <i class="fa-solid fa-chart-column text-info"></i>
+                            Accounts Statistics
+                        </h4>
+
+                        <span class="badge rounded-pill bg-success">
+                            ● Live
+                        </span>
+
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="accountsChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK STATS -->
+            <div class="col-lg-4">
+
+                <div class="chart-box h-100">
+
+                    <h4 class="mb-4">
+                        <i class="fa-solid fa-bolt text-warning"></i>
+                        Quick Stats
+                    </h4>
+
+
+                    <!-- Total -->
+                    <div class="card-box mb-3">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <span>
+                                <i class="fa-solid fa-users text-info"></i>
+                                Total Accounts
+                            </span>
+
+                            <strong class="text-info">
+                                {{ total }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Connected -->
+                    <div class="card-box mb-3">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <span>
+                                <i class="fa-solid fa-circle-check text-success"></i>
+                                Connected
+                            </span>
+
+                            <strong class="text-success">
+                                {{ connected }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Disconnected -->
+                    <div class="card-box mb-3">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <span>
+                                <i class="fa-solid fa-circle-xmark text-danger"></i>
+                                Disconnected
+                            </span>
+
+                            <strong class="text-danger">
+                                {{ disconnected }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Messages -->
+                    <div class="card-box mb-3">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <span>
+                                <i class="fa-solid fa-paper-plane text-primary"></i>
+                                Messages
+                            </span>
+
+                            <strong class="text-primary">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Groups -->
+                    <div class="card-box mb-3">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <span>
+                                <i class="fa-solid fa-user-plus text-warning"></i>
+                                Groups Joined
+                            </span>
+
+                            <strong class="text-warning">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Links -->
+                    <div class="card-box">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <span>
+                                <i class="fa-solid fa-link text-secondary"></i>
+                                Extracted Links
+                            </span>
+                            <strong class="text-secondary">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Health -->
+                    <div class="mt-4">
+
+                        <div class="d-flex justify-content-between">
+
+                            <small class="text-secondary">
+                                System Health
+                            </small>
+
+                            <small class="text-success">
+                                92%
+                            </small>
+
+                        </div>
+
+                        <div
+                            class="progress mt-2"
+                            style="height: 8px;"
+                        >
+
+                            <div
+                                class="progress-bar bg-success"
+                                style="width: 92%;"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             ACCOUNTS TABLE
+        ========================= -->
+        <div
+            class="d-flex justify-content-between align-items-center mb-4 mt-4"
+            id="accounts"
+        >
+
+            <div class="d-flex align-items-center gap-2">
+
+                <h3 class="mb-0">
+
+                    <i class="fa-solid fa-users text-info"></i>
+                    Telegram Accounts
+
+                </h3>
+
+                <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    data-bs-toggle="modal"
+                    data-bs-target="#addAccountModal"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Account
+
+                </button>
+
+            </div>
+
+
+            <input
+                id="searchInput"
+                type="text"
+                class="form-control"
+                style="max-width: 280px;"
+                placeholder="Search accounts..."
+            >
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Phone</th>
+                        <th>Session</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="accountsTable">
+
+                    {% for account in accounts %}
+
+                    <tr>
+
+                        <td>
+                            {{ account.id }}
+                        </td>
+
+                        <td>
+                            {{ account.phone }}
+                        </td>
+
+                        <td>
+                            {{ account.session_name }}
+                        </td>
+
+                        <td>
+
+                            {% if account.status == "Connected" %}
+
+                            <span class="badge-connected">
+
+                                <i class="fa-solid fa-circle-check"></i>
+                                Connected
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge-offline">
+
+                                <i class="fa-solid fa-circle-xmark"></i>
+                                Disconnected
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="d-flex gap-2 flex-wrap">
+
+                                <!-- CONNECT -->
+                                <button
+                                    type="button"
+                                    class="btn btn-success btn-sm connect-btn"
+                                    data-account-id="{{ account.id }}"
+                                >
+                                <i class="fa-solid fa-plug"></i>
+                                    Connect
+
+                                </button>
+
+
+                                <!-- DISCONNECT -->
+                                <button
+                                    type="button"
+                                    class="btn btn-warning btn-sm disconnect-btn"
+                                    data-account-id="{{ account.id }}"
+                                >
+
+                                    <i class="fa-solid fa-power-off"></i>
+                                    Disconnect
+
+                                </button>
+
+
+                                <!-- DELETE -->
+                                <button
+                                    type="button"
+                                    class="btn btn-danger btn-sm delete-btn"
+                                    data-account-id="{{ account.id }}"
+                                >
+
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete
+
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="text-center text-secondary py-5"
+                        >
+
+                            <i class="fa-solid fa-users-slash fa-2x mb-3"></i>
+
+                            <br>
+
+                            No Telegram accounts found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- =========================
+             SEND MESSAGE
+        ========================= -->
+        <div
+            class="chart-box mt-4"
+            id="messages"
+        >
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h3 class="mb-0">
+
+                    <i class="fa-solid fa-paper-plane text-primary"></i>
+                    Send Telegram Message
+
+                </h3>
+
+                <span class="badge rounded-pill bg-primary">
+                    Messages
+                </span>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- ACCOUNT -->
+                <div class="col-lg-4">
+
+                    <label class="form-label">
+                        Telegram Account
+                    </label>
+
+                    <select
+                        id="messageAccount"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            Select Account
+                        </option>
+
+                        {% for account in accounts %}
+
+                            {% if account.status == "Connected" %}
+
+                            <option value="{{ account.id }}">
+
+                                Account {{ account.id }}
+                                —
+                                {{ account.phone }}
+                                — Connected
+
+                            </option>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </select>
+
+                    <small class="text-secondary">
+                        Only connected accounts are available.
+                    </small>
+
+                </div>
+
+
+                <!-- TARGET -->
+                <div class="col-lg-4">
+
+                    <label class="form-label">
+                        Target
+                    </label>
+
+                    <input
+                        type="text"
+                        id="messageTarget"
+                        class="form-control"
+                        placeholder="@username"
+                    >
+
+                    <small class="text-secondary">
+                        Enter Telegram username or chat.
+                    </small>
+
+                </div>
+                <!-- MESSAGE -->
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="messageText"
+                        class="form-control"
+                        rows="5"
+                        placeholder="Write your message here..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- RESULT -->
+                <div
+                    id="messageResult"
+                    class="d-none"
+                ></div>
+
+
+                <!-- SEND BUTTON -->
+                <div class="col-12 d-flex justify-content-center">
+
+                    <button
+                        type="button"
+                        id="sendMessageBtn"
+                        class="btn btn-primary"
+                    >
+
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Send Message
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             AUTO JOIN
+        ========================= -->
+        <div
+            class="chart-box mt-4"
+            id="auto-join"
+        >
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h3 class="mb-0">
+
+                    <i class="fa-solid fa-user-plus text-warning"></i>
+                    Auto Join
+
+                </h3>
+
+                <span class="badge rounded-pill bg-warning text-dark">
+                    Telegram
+                </span>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- ACCOUNT -->
+                <div class="col-lg-5">
+
+                    <label class="form-label">
+                        Telegram Account
+                    </label>
+
+                    <select
+                        id="joinAccount"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            Select Connected Account
+                        </option>
+
+                        {% for account in accounts %}
+
+                            {% if account.status == "Connected" %}
+
+                            <option value="{{ account.session_name }}">
+
+                                Account {{ account.id }}
+                                —
+                                {{ account.phone }}
+                                — Connected
+
+                            </option>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </select>
+
+                    <small class="text-secondary">
+                        Only connected accounts are available.
+                    </small>
+
+                </div>
+
+
+                <!-- GROUP -->
+                <div class="col-lg-7">
+
+                    <label class="form-label">
+                        Group / Channel
+                    </label>
+
+                    <input
+                        type="text"
+                        id="joinTarget"
+                        class="form-control"
+                        placeholder="@group_username"
+                    >
+
+                    <small class="text-secondary">
+                        Enter a public Telegram group or channel username.
+                    </small>
+
+                </div>
+
+
+                <!-- RESULT -->
+                <div
+                    id="joinResult"
+                    class="d-none"
+                ></div>
+
+
+                <!-- BUTTON -->
+                <div class="col-12 d-flex justify-content-center">
+
+                    <button
+                        type="button"
+                        id="joinGroupBtn"
+                        class="btn btn-warning"
+                    >
+
+                        <i class="fa-solid fa-user-plus"></i>
+                        Join Group
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+        <!-- =========================
+             SEARCH MESSAGES
+        ========================= -->
+        <div
+            class="chart-box mt-4"
+            id="search"
+        >
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h3 class="mb-0">
+
+                    <i class="fa-solid fa-magnifying-glass text-info"></i>
+                    Search Messages
+
+                </h3>
+
+                <span class="badge rounded-pill bg-info">
+                    Telegram
+                </span>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- ACCOUNT -->
+                <div class="col-lg-4">
+
+                    <label class="form-label">
+                        Telegram Account
+                    </label>
+
+                    <select
+                        id="searchAccount"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            Select Connected Account
+                        </option>
+
+                        {% for account in accounts %}
+
+                            {% if account.status == "Connected" %}
+
+                            <option value="{{ account.session_name }}">
+
+                                Account {{ account.id }}
+                                —
+                                {{ account.phone }}
+                                — Connected
+
+                            </option>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </select>
+
+                    <small class="text-secondary">
+                        Only connected accounts are available.
+                    </small>
+
+                </div>
+
+
+                <!-- CHAT -->
+                <div class="col-lg-4">
+
+                    <label class="form-label">
+                        Group / Channel
+                    </label>
+
+                    <input
+                        type="text"
+                        id="searchChat"
+                        class="form-control"
+                        placeholder="@group_username"
+                    >
+
+                    <small class="text-secondary">
+                        Example: @EngineeringNews0
+                    </small>
+
+                </div>
+
+
+                <!-- KEYWORD -->
+                <div class="col-lg-4">
+
+                    <label class="form-label">
+                        Keyword
+                    </label>
+
+                    <input
+                        type="text"
+                        id="searchKeyword"
+                        class="form-control"
+                        placeholder="Enter keyword"
+                    >
+
+                    <small class="text-secondary">
+                        Search inside the chat messages.
+                    </small>
+
+                </div>
+
+
+                <!-- RESULT MESSAGE -->
+                <div class="col-12">
+
+                    <div
+                        id="searchResultMessage"
+                        class="d-none"
+                    ></div>
+
+                </div>
+
+
+                <!-- BUTTON -->
+                <div class="col-12 d-flex justify-content-center">
+
+                    <button
+                        type="button"
+                        id="searchMessagesBtn"
+                        class="btn btn-info"
+                    >
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search Messages
+
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH RESULTS -->
+                <div
+                    id="searchResults"
+                    class="d-none"
+                >
+
+                    <h5 class="mb-3">
+
+                        <i class="fa-solid fa-list text-info"></i>
+                        Search Results
+
+                    </h5>
+
+                    <div
+                        id="searchResultsList"
+                        class="row g-3"
+                    ></div>
+
+                </div>
+                </div>
+
+        </div>
+
+
+        <!-- =========================
+             EXTRACT LINKS
+        ========================= -->
+        <div
+            class="chart-box mt-4"
+            id="extract-links"
+        >
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h3 class="mb-0">
+
+                    <i class="fa-solid fa-link text-info"></i>
+                    Extract Links
+
+                </h3>
+
+                <span class="badge rounded-pill bg-info text-dark">
+                    Telegram
+                </span>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- ACCOUNT -->
+                <div class="col-lg-5">
+
+                    <label class="form-label">
+                        Telegram Account
+                    </label>
+
+                    <select
+                        id="extractAccount"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            Select Connected Account
+                        </option>
+
+                        {% for account in accounts %}
+
+                            {% if account.status == "Connected" %}
+
+                            <option value="{{ account.session_name }}">
+
+                                Account {{ account.id }}
+                                —
+                                {{ account.phone }}
+                                — Connected
+
+                            </option>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- GROUP -->
+                <div class="col-lg-7">
+
+                    <label class="form-label">
+                        Group / Channel
+                    </label>
+
+                    <input
+                        type="text"
+                        id="extractGroup"
+                        class="form-control"
+                        placeholder="@group_username"
+                    >
+
+                </div>
+
+
+                <!-- LIMIT -->
+                <div class="col-lg-5">
+
+                    <label class="form-label">
+                        Messages Limit
+                    </label>
+
+                    <input
+                        type="number"
+                        id="extractLimit"
+                        class="form-control"
+                        value="1000"
+                        min="1"
+                        max="5000"
+                    >
+
+                </div>
+
+
+                <!-- RESULT MESSAGE -->
+                <div class="col-12">
+
+                    <div
+                        id="extractResultMessage"
+                        class="d-none"
+                    ></div>
+
+                </div>
+
+
+                <!-- BUTTON -->
+                <div class="col-12 d-flex justify-content-center">
+
+                    <button
+                        type="button"
+                        id="extractLinksBtn"
+                        class="btn btn-info"
+                    >
+
+                        <i class="fa-solid fa-link"></i>
+                        Extract Links
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULTS -->
+            <div
+                id="extractResults"
+                class="d-none mt-4"
+            >
+
+                <hr>
+
+                <div class="row g-4">
+
+                    <!-- TELEGRAM LINKS -->
+                    <div class="col-lg-6">
+
+                        <div class="card-box">
+
+                            <div class="d-flex justify-content-between">
+
+                                <h5>
+
+                                    <i class="fa-brands fa-telegram text-info"></i>
+                                    Telegram Links
+
+                                </h5>
+                                <span
+                                    id="telegramLinksCount"
+                                    class="badge bg-info"
+                                >
+                                    0
+                                </span>
+
+                            </div>
+
+                            <hr>
+
+                            <div id="telegramLinksList"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WHATSAPP LINKS -->
+                    <div class="col-lg-6">
+
+                        <div class="card-box">
+
+                            <div class="d-flex justify-content-between">
+
+                                <h5>
+
+                                    <i class="fa-brands fa-whatsapp text-success"></i>
+                                    WhatsApp Links
+
+                                </h5>
+
+                                <span
+                                    id="whatsappLinksCount"
+                                    class="badge bg-success"
+                                >
+                                    0
+                                </span>
+
+                            </div>
+
+                            <hr>
+
+                            <div id="whatsappLinksList"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             STATISTICS
+        ========================= -->
+        <div
+            class="chart-box mt-4"
+            id="statistics"
+        >
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h3 class="mb-0">
+
+                    <i class="fa-solid fa-chart-column text-info"></i>
+                    Statistics
+
+                </h3>
+
+                <span class="badge rounded-pill bg-info">
+                    Overview
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+
+                    <div class="card-box">
+
+                        <h6>Total Messages</h6>
+
+                        <h3>0</h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <div class="card-box">
+
+                        <h6>Groups Joined</h6>
+
+                        <h3>0</h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <div class="card-box">
+
+                        <h6>Links Extracted</h6>
+
+                        <h3>0</h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <div class="card-box">
+
+                        <h6>Active Accounts</h6>
+
+                        <h3>{{ connected }}</h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+<!-- =========================
+     TELEGRAM LOGIN
+========================= -->
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Telegram Login
+        </h4>
+    </div>
+
+    <div class="card-body">
+
+        <!-- Account ID -->
+        <div class="mb-3">
+            <label class="form-label">Account ID</label>
+
+            <input
+                type="number"
+                id="loginAccountId"
+                class="form-control"
+                placeholder="Enter Account ID"
+                min="1"
+            >
+        </div>
+
+        <!-- Start Login -->
+        <button
+            class="btn btn-primary"
+            onclick="startTelegramLogin()"
+        >
+            <i class="fa-solid fa-paper-plane"></i>
+            Connect Telegram
+        </button>
+
+        <!-- Login Status -->
+        <div
+            id="loginStatus"
+            class="alert mt-3 d-none"
+        ></div>
+
+        <!-- Verification Code -->
+        <div
+            id="codeSection"
+            class="mt-3 d-none"
+        >
+
+            <label class="form-label">
+                Telegram Verification Code
+            </label>
+
+            <input
+                type="text"
+                id="telegramCode"
+                class="form-control"
+                placeholder="Enter code"
+            >
+
+            <button
+                class="btn btn-success mt-2"
+                onclick="verifyTelegramCode()"
+            >
+                Verify Code
+            </button>
+
+        </div>
+
+        <!-- 2FA Password -->
+        <div
+            id="passwordSection"
+            class="mt-3 d-none"
+        >
+
+            <label class="form-label">
+                Telegram 2FA Password
+            </label>
+
+            <input
+                type="password"
+                id="telegramPassword"
+                class="form-control"
+                placeholder="Enter 2FA password"
+            >
+
+            <button
+                class="btn btn-warning mt-2"
+                onclick="verifyTelegramPassword()"
+            >
+                Verify Password
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+        <!-- =========================
+             RECENT ACTIVITY + SYSTEM
+        ========================= -->
+        <div class="row g-4 mt-1">
+
+            <!-- RECENT ACTIVITY -->
+            <div
+                class="col-lg-6"
+                id="logs"
+            >
+
+                <div class="chart-box h-100">
+
+                    <h4>
+
+                        <i class="fa-solid fa-clock-rotate-left text-info"></i>
+                        Recent Activity
+
+                    </h4>
+
+                    <hr>
+
+                    <div class="mb-3">
+
+                        <i class="fa-solid fa-circle-check text-success"></i>
+                        Account Connected Successfully
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <i class="fa-solid fa-paper-plane text-primary"></i>
+                        Message Sent
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <i class="fa-solid fa-link text-warning"></i>
+                        Links Extracted
+
+                    </div>
+                    <div class="mb-3">
+
+                        <i class="fa-solid fa-user-plus text-info"></i>
+                        Joined New Group
+
+                    </div>
+
+                    <div>
+
+                        <i class="fa-solid fa-server text-success"></i>
+                        API Started
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SYSTEM STATUS -->
+            <div class="col-lg-6">
+
+                <div class="chart-box h-100">
+
+                    <h4>
+
+                        <i class="fa-solid fa-server text-success"></i>
+                        System Status
+
+                    </h4>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span>FastAPI</span>
+
+                        <span class="text-success">
+                            ● Running
+                        </span>
+
+                    </div>
+
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span>Database</span>
+
+                        <span class="text-success">
+                            ● Connected
+                        </span>
+
+                    </div>
+
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span>Telegram</span>
+
+                        <span class="text-success">
+                            ● Online
+                        </span>
+
+                    </div>
+
+
+                    <div class="d-flex justify-content-between">
+
+                        <span>Sessions</span>
+
+                        <span class="text-success">
+                            ● Ready
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             SETTINGS
+        ========================= -->
+        <div
+            class="chart-box mt-4"
+            id="settings"
+        >
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h3 class="mb-0">
+
+                    <i class="fa-solid fa-gear text-secondary"></i>
+                    Settings
+
+                </h3>
+
+                <span class="badge rounded-pill bg-secondary">
+                    System
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+
+                    <label class="form-label">
+                        Application Name
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        value="Telegram Manager"
+                    >
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <label class="form-label">
+                        Maximum Accounts
+                    </label>
+
+                    <input
+                        type="number"
+                        class="form-control"
+                        value="50"
+                        min="1"
+                        max="50"
+                    >
+
+                </div>
+
+
+                <div class="col-12">
+
+                   <button
+    type="button"
+    id="saveSettingsBtn"
+    class="btn btn-primary"
+>
+    <i class="fa-solid fa-floppy-disk"></i>
+    Save Settings
+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             FOOTER
+        ========================= -->
+        <div class="footer">
+
+            <hr>
+
+            <p>
+                Telegram Manager Pro v2.0
+            </p>
+
+            <p>
+                Developed By Kermena Hany
+            </p>
+
+        </div>
+
+    </div>
+
+    
+
+  
+
+    <!-- =========================
+        JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /* =========================
+        ACCOUNTS CHART
+        ========================= */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const canvas = document.getElementById("accountsChart");
+
+            if (canvas && typeof Chart !== "undefined") {
+
+                new Chart(canvas, {
+
+                    type: "bar",
+
+                    data: {
+
+                        labels: [
+                            "Connected",
+                            "Disconnected"
+                        ],
+
+                        datasets: [{
+                            label: "Accounts",
+
+                            data: [
+                                {{ connected }},
+                                {{ disconnected }}
+                            ],
+
+                            backgroundColor: [
+                                "#22c55e",
+                                "#ef4444"
+                            ],
+
+                            borderRadius: 10,
+
+                            barThickness: 70
+                        }]
+                    },
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+                        plugins: {
+
+                            legend: {
+
+                                labels: {
+                                    color: "#ffffff"
+                                }
+
+                            }
+
+                        },
+
+                        scales: {
+
+                            x: {
+
+                                ticks: {
+                                    color: "#ffffff"
+                                },
+
+                                grid: {
+                                    color: "rgba(255,255,255,0.08)"
+                                }
+
+                            },
+
+                            y: {
+
+                                beginAtZero: true,
+
+                                ticks: {
+
+                                    color: "#ffffff",
+
+                                    stepSize: 1
+
+                                },
+
+                                grid: {
+                                    color: "rgba(255,255,255,0.08)"
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                });
+
+            }
+
+        });
+
+
+
+        /* =========================
+           ACCOUNT SEARCH
+        ========================= */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const searchInput =
+                document.getElementById("searchInput");
+
+            if (!searchInput) {
+                return;
+            }
+
+
+            searchInput.addEventListener("input", function () {
+
+                const value =
+                    this.value.toLowerCase().trim();
+
+
+                const rows =
+                    document.querySelectorAll(
+                        "#accountsTable tr"
+                    );
+
+
+                rows.forEach(function (row) {
+
+                    const text =
+                        row.innerText.toLowerCase();
+
+
+                    row.style.display =
+                        text.includes(value)
+                            ? ""
+                            : "none";
+
+                });
+
+            });
+
+        });
+
+
+
+        /* =========================
+           GLOBAL SEARCH
+        ========================= */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const globalSearch =
+                document.getElementById("globalSearch");
+
+            if (!globalSearch) {
+                return;
+            }
+
+
+            globalSearch.addEventListener("input", function () {
+
+                const value =
+                    this.value.toLowerCase().trim();
+                    const rows =
+                    document.querySelectorAll(
+                        "#accountsTable tr"
+                    );
+
+
+                rows.forEach(function (row) {
+
+                    const text =
+                        row.innerText.toLowerCase();
+
+
+                    row.style.display =
+                        text.includes(value)
+                            ? ""
+                            : "none";
+
+                });
+
+            });
+
+        });
+
+
+
+       /* =========================
+   TELEGRAM LOGIN
+========================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buttons = document.querySelectorAll(".connect-btn");
+
+    buttons.forEach(function (button) {
+
+        button.addEventListener("click", async function () {
+
+            const id = this.dataset.accountId;
+
+            if (!id) {
+                alert("Account ID not found.");
+                return;
+            }
+
+            this.disabled = true;
+
+            this.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Connecting...';
+
+            try {
+
+                // ==========================================
+                // STEP 1: START TELEGRAM LOGIN
+                // ==========================================
+
+                const response = await fetch(
+                    "/login/start/" + id,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.detail ||
+                        result.message ||
+                        "Unable to start login."
+                    );
+                }
+
+
+                // ==========================================
+                // ALREADY CONNECTED
+                // ==========================================
+
+                if (result.status === "connected") {
+
+                    alert(
+                        result.message ||
+                        "Account is already connected."
+                    );
+
+                    location.reload();
+
+                    return;
+                }
+
+
+                // ==========================================
+                // TELEGRAM CODE REQUIRED
+                // ==========================================
+
+                if (result.status === "code_required") {
+
+                    const code = prompt(
+                        "Telegram login code:\n\n" +
+                        "Enter the code sent to your Telegram account:"
+                    );
+
+
+                    if (!code) {
+
+                        alert("Login cancelled.");
+
+                        this.disabled = false;
+
+                        this.innerHTML =
+                            '<i class="fa-solid fa-plug"></i> Connect';
+
+                        return;
+                    }
+
+
+                    this.innerHTML =
+                        '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+
+
+                    // ==========================================
+                    // STEP 2: VERIFY CODE
+                    // ==========================================
+
+                    const codeResponse = await fetch(
+                        "/login/code/" + id,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                code: code.trim()
+                            })
+                        }
+                    );
+
+
+                    const codeResult =
+                        await codeResponse.json();
+
+
+                    if (!codeResponse.ok) {
+
+                        throw new Error(
+                            codeResult.detail ||
+                            codeResult.message ||
+                            "Invalid Telegram code."
+                        );
+                    }
+
+
+                    // ==========================================
+                    // 2FA PASSWORD REQUIRED
+                    // ==========================================
+
+                    if (
+                        codeResult.status ===
+                        "password_required"
+                    ) {
+                        const password = prompt(
+                            "Two-Step Verification:\n\n" +
+                            "Enter your Telegram 2FA password:"
+                        );
+
+
+                        if (!password) {
+
+                            alert(
+                                "Login cancelled."
+                            );
+
+                            this.disabled = false;
+
+                            this.innerHTML =
+                                '<i class="fa-solid fa-plug"></i> Connect';
+
+                            return;
+                        }
+
+
+                        this.innerHTML =
+                            '<i class="fa-solid fa-spinner fa-spin"></i> Verifying 2FA...';
+
+
+                        // ==========================================
+                        // STEP 3: VERIFY 2FA PASSWORD
+                        // ==========================================
+
+                        const passwordResponse =
+                            await fetch(
+                                "/login/password/" + id,
+                                {
+                                    method: "POST",
+
+                                    headers: {
+                                        "Content-Type":
+                                            "application/json"
+                                    },
+
+                                    body: JSON.stringify({
+                                        password:
+                                            password
+                                    })
+                                }
+                            );
+
+
+                        const passwordResult =
+                            await passwordResponse.json();
+
+
+                        if (!passwordResponse.ok) {
+
+                            throw new Error(
+                                passwordResult.detail ||
+                                passwordResult.message ||
+                                "2FA verification failed."
+                            );
+                        }
+
+
+                        // ==========================================
+                        // LOGIN SUCCESS
+                        // ==========================================
+
+                        alert(
+                            passwordResult.message ||
+                            "Account connected successfully."
+                        );
+
+                        location.reload();
+
+                        return;
+                    }
+
+
+                    // ==========================================
+                    // LOGIN SUCCESS WITHOUT 2FA
+                    // ==========================================
+
+                    if (
+                        codeResult.status ===
+                        "connected"
+                    ) {
+
+                        alert(
+                            codeResult.message ||
+                            "Account connected successfully."
+                        );
+
+                        location.reload();
+
+                        return;
+                    }
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "TELEGRAM LOGIN ERROR:",
+                    error
+                );
+
+                alert(
+                    error.message ||
+                    "Login failed."
+                );
+
+                this.disabled = false;
+
+                this.innerHTML =
+                    '<i class="fa-solid fa-plug"></i> Connect';
+            }
+
+        });
+
+    });
+
+});
+        /* =========================
+           DISCONNECT ACCOUNT
+        ========================= */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const buttons =
+                document.querySelectorAll(".disconnect-btn");
+
+
+            buttons.forEach(function (button) {
+
+                button.addEventListener("click", async function () {
+
+                    const id =
+                        this.dataset.accountId;
+
+
+                    if (!id) {
+
+                        alert("Account ID not found.");
+
+                        return;
+
+                    }
+
+
+                    this.disabled = true;
+
+                    this.innerHTML =
+                        '<i class="fa-solid fa-spinner fa-spin"></i> Disconnecting...';
+
+
+                    try {
+
+                        const response = await fetch(
+                            "/accounts/" + id + "/disconnect",
+                            {
+                                method: "POST"
+                            }
+                        );
+                        const text =
+                            await response.text();
+
+
+                        let result;
+
+
+                        try {
+
+                            result = JSON.parse(text);
+
+                        } catch {
+
+                            throw new Error(
+                                "Server returned an invalid response."
+                            );
+
+                        }
+
+
+                        if (!response.ok) {
+
+                            throw new Error(
+                                result.detail ||
+                                result.message ||
+                                "Disconnect failed."
+                            );
+
+                        }
+
+
+                        alert(
+                            result.message ||
+                            "Account disconnected successfully."
+                        );
+
+
+                        location.reload();
+
+
+                    } catch (error) {
+
+                        console.error(
+                            "DISCONNECT ERROR:",
+                            error
+                        );
+
+
+                        alert(error.message);
+
+
+                        this.disabled = false;
+
+                        this.innerHTML =
+                            '<i class="fa-solid fa-power-off"></i> Disconnect';
+
+                    }
+
+                });
+
+            });
+
+        });
+
+
+
+        /* =========================
+           DELETE ACCOUNT
+        ========================= */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const buttons =
+                document.querySelectorAll(".delete-btn");
+
+
+            buttons.forEach(function (button) {
+
+                button.addEventListener("click", async function () {
+
+                    const id =
+                        this.dataset.accountId;
+
+
+                    if (!id) {
+
+                        alert("Account ID not found.");
+
+                        return;
+
+                    }
+
+
+                    const confirmed =
+                        confirm(
+                            "Are you sure you want to delete this account?"
+                        );
+
+
+                    if (!confirmed) {
+                        return;
+                    }
+
+
+                    this.disabled = true;
+
+
+                    try {
+
+                        const response = await fetch(
+                            "/accounts/" + id,
+                            {
+                                method: "DELETE"
+                            }
+                        );
+
+
+                        const text =
+                            await response.text();
+
+
+                        let result;
+
+
+                        try {
+
+                            result = JSON.parse(text);
+
+                        } catch {
+
+                            throw new Error(
+                                "Server returned an invalid response."
+                            );
+
+                        }
+
+
+                        if (!response.ok) {
+
+                        console.log(codeResult);
+
+throw new Error(
+    JSON.stringify(codeResult)
+);
+
+                        }
+
+
+                        alert(
+                            result.message ||
+                            "Account deleted successfully."
+                        );
+
+
+                        location.reload();
+
+
+                    } catch (error) {
+
+                        console.error(
+                            "DELETE ERROR:",
+                            error
+                        );
+
+
+                        console.log(error);
+
+alert(
+    typeof error === "object"
+        ? JSON.stringify(error)
+        : error
+);
+
+
+                        this.disabled = false;
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- =========================
+     ADD ACCOUNT MODAL
+========================= -->
+
+<div
+    class="modal fade"
+    id="addAccountModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    <i class="fa-brands fa-telegram text-info"></i>
+                    Add Telegram Account
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal"
+                ></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="accountPhone"
+                        class="form-control"
+                        placeholder="+967xxxxxxxxx"
+                    >
+
+                    <small class="text-secondary">
+                        Enter the phone number with country code.
+                    </small>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Session Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="accountSession"
+                        class="form-control"
+                        placeholder="main_session"
+                    >
+
+                </div>
+
+                <div
+                    id="addAccountError"
+                    class="alert alert-danger d-none"
+                ></div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="saveAccountBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add Account
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const saveButton =
+        document.getElementById("saveAccountBtn");
+
+    const phoneInput =
+        document.getElementById("accountPhone");
+
+    const sessionInput =
+        document.getElementById("accountSession");
+
+    const errorBox =
+        document.getElementById("addAccountError");
+
+
+    if (!saveButton) {
+        return;
+    }
+
+
+    saveButton.addEventListener("click", async function () {
+
+        const phone =
+            phoneInput.value.trim();
+
+        const sessionName =
+            sessionInput.value.trim();
+
+
+        errorBox.classList.add("d-none");
+        errorBox.textContent = "";
+
+
+        if (!phone) {
+
+            errorBox.textContent =
+                "Please enter the phone number.";
+
+            errorBox.classList.remove("d-none");
+
+            return;
+        }
+
+
+        if (!sessionName) {
+
+            errorBox.textContent =
+                "Please enter the session name.";
+
+            errorBox.classList.remove("d-none");
+
+            return;
+        }
+
+
+        saveButton.disabled = true;
+
+        saveButton.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Adding...';
+
+
+        try {
+
+            const response = await fetch(
+                "/accounts/",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        phone: phone,
+                        session_name: sessionName
+                    })
+                }
+            );
+
+
+            const result =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.detail ||
+                    result.message ||
+                    "Failed to add account."
+                );
+
+            }
+
+
+            alert(
+                result.message ||
+                "Account added successfully."
+            );
+
+
+            const modalElement =
+                document.getElementById("addAccountModal");
+
+            const modal =
+                bootstrap.Modal.getInstance(modalElement);
+
+            if (modal) {
+                modal.hide();
+            }
+
+
+            window.location.reload();
+
+
+        } catch (error) {
+
+            console.error(
+                "ADD ACCOUNT ERROR:",
+                error
+            );
+
+
+            errorBox.textContent =
+                error.message;
+
+            errorBox.classList.remove("d-none");
+
+
+        } finally {
+
+            saveButton.disabled = false;
+
+            saveButton.innerHTML =
+                '<i class="fa-solid fa-plus"></i> Add Account';
+
+        }
+
+    });
+
+});
+
+
+/* =========================
+   SEND MESSAGE
+========================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sendButton =
+        document.getElementById("sendMessageBtn");
+
+    if (!sendButton) {
+        return;
+    }
+
+
+    sendButton.addEventListener("click", async function () {
+
+        const accountId =
+            document.getElementById("messageAccount").value;
+
+        const target =
+            document.getElementById("messageTarget").value.trim();
+
+        const message =
+            document.getElementById("messageText").value.trim();
+
+        const resultBox =
+            document.getElementById("messageResult");
+
+
+        if (!accountId) {
+
+            resultBox.className =
+                "alert alert-warning";
+
+            resultBox.innerHTML =
+                "Please select a connected account.";
+
+            return;
+        }
+
+
+        if (!target) {
+
+            resultBox.className =
+                "alert alert-warning";
+
+            resultBox.innerHTML =
+                "Please enter a Telegram username.";
+
+            return;
+        }
+
+
+        if (!message) {
+
+            resultBox.className =
+                "alert alert-warning";
+
+            resultBox.innerHTML =
+                "Please enter a message.";
+                return;
+        }
+
+
+        sendButton.disabled = true;
+
+        sendButton.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+
+        resultBox.className =
+            "alert alert-info";
+
+        resultBox.innerHTML =
+            "Sending message...";
+
+
+        try {
+
+            const response = await fetch(
+                "/send/message",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        account_id:
+                            Number(accountId),
+
+                        target:
+                            target,
+
+                        message:
+                            message
+
+                    })
+                }
+            );
+
+
+            const data =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    "Failed to send message."
+                );
+
+            }
+
+
+            resultBox.className =
+                "alert alert-success";
+
+            resultBox.innerHTML =
+                '<i class="fa-solid fa-circle-check"></i> ' +
+                (
+                    data.message ||
+                    "Message sent successfully."
+                );
+
+
+            document.getElementById(
+                "messageText"
+            ).value = "";
+
+
+        } catch (error) {
+
+            console.error(
+                "SEND MESSAGE ERROR:",
+                error
+            );
+
+
+            resultBox.className =
+                "alert alert-danger";
+
+            resultBox.innerHTML =
+                '<i class="fa-solid fa-circle-xmark"></i> ' +
+                error.message;
+
+
+        } finally {
+
+            sendButton.disabled = false;
+
+            sendButton.innerHTML =
+                '<i class="fa-solid fa-paper-plane"></i> Send Message';
+
+        }
+
+    });
+
+});
+/* =========================
+   AUTO JOIN
+========================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const joinButton =
+        document.getElementById("joinGroupBtn");
+
+    if (!joinButton) {
+        return;
+    }
+
+
+    joinButton.addEventListener("click", async function () {
+
+        const sessionName =
+            document.getElementById("joinAccount").value;
+
+        const group =
+            document.getElementById("joinTarget").value.trim();
+
+        const resultBox =
+            document.getElementById("joinResult");
+
+
+        // Validate account
+
+        if (!sessionName) {
+
+            resultBox.className =
+                "alert alert-warning";
+
+            resultBox.innerHTML =
+                "Please select a connected account.";
+
+            return;
+        }
+
+
+        // Validate group
+
+        if (!group) {
+
+            resultBox.className =
+                "alert alert-warning";
+
+            resultBox.innerHTML =
+                "Please enter a group or channel username.";
+
+            return;
+        }
+
+
+        // Loading
+
+        joinButton.disabled = true;
+
+        joinButton.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Joining...';
+
+
+        resultBox.className =
+            "alert alert-info";
+
+        resultBox.innerHTML =
+            "Joining Telegram group...";
+
+
+        try {
+
+            const params = new URLSearchParams();
+
+            params.append(
+                "session_name",
+                sessionName
+            );
+
+            params.append(
+                "group",
+                group
+            );
+
+
+            const response = await fetch(
+                "/join/?" + params.toString(),
+                {
+                    method: "POST"
+                }
+            );
+
+
+            const data =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    "Failed to join group."
+                );
+
+            }
+
+
+            if (!data.success) {
+
+                throw new Error(
+                    data.message ||
+                    "Failed to join group."
+                );
+
+            }
+
+
+            resultBox.className =
+                "alert alert-success";
+
+            resultBox.innerHTML =
+                '<i class="fa-solid fa-circle-check"></i> ' +
+                data.message;
+
+
+            document.getElementById(
+                "joinTarget"
+            ).value = "";
+
+
+        } catch (error) {
+
+            console.error(
+                "AUTO JOIN ERROR:",
+                error
+            );
+
+
+            resultBox.className =
+                "alert alert-danger";
+
+            resultBox.innerHTML =
+                '<i class="fa-solid fa-circle-xmark"></i> ' +
+                error.message;
+
+
+        } finally {
+
+            joinButton.disabled = false;
+
+            joinButton.innerHTML =
+                '<i class="fa-solid fa-user-plus"></i> Join Group';
+
+        }
+
+    });
+
+});
+
+
+
+/* =========================
+   SEARCH MESSAGES
+========================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchButton =
+        document.getElementById("searchMessagesBtn");
+
+    if (!searchButton) {
+        console.log("Search button NOT found");
+        return;
+    }
+
+    console.log("Search button found");
+
+
+    searchButton.addEventListener("click", async function () {
+
+        const accountElement =
+            document.getElementById("searchAccount");
+
+        const chatElement =
+            document.getElementById("searchChat");
+
+        const keywordElement =
+            document.getElementById("searchKeyword");
+
+        const messageBox =
+            document.getElementById("searchResultMessage");
+
+        const resultsBox =
+            document.getElementById("searchResults");
+
+        const resultsList =
+            document.getElementById("searchResultsList");
+
+
+        if (!accountElement ||
+            !chatElement ||
+            !keywordElement ||
+            !messageBox ||
+            !resultsBox ||
+            !resultsList) {
+
+            console.error(
+                "Search elements are missing from HTML."
+            );
+
+            alert(
+                "Search section is missing required elements."
+            );
+
+            return;
+        }
+
+
+        const sessionName =
+            accountElement.value.trim();
+
+        const chat =
+            chatElement.value.trim();
+
+        const keyword =
+            keywordElement.value.trim();
+
+
+        /* =========================
+           VALIDATION
+        ========================= */
+
+        if (!sessionName) {
+
+            messageBox.className =
+                "alert alert-warning";
+
+            messageBox.textContent =
+                "Please select a connected account.";
+
+            resultsBox.classList.add("d-none");
+
+            return;
+        }
+
+
+        if (!chat) {
+
+            messageBox.className =
+                "alert alert-warning";
+
+            messageBox.textContent =
+                "Please enter a Telegram group or channel.";
+
+            resultsBox.classList.add("d-none");
+
+            return;
+        }
+
+
+        if (!keyword) {
+
+            messageBox.className =
+                "alert alert-warning";
+
+            messageBox.textContent =
+                "Please enter a keyword.";
+
+            resultsBox.classList.add("d-none");
+
+            return;
+        }
+
+
+        /* =========================
+           LOADING
+        ========================= */
+
+        searchButton.disabled = true;
+
+        searchButton.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Searching...';
+
+
+        messageBox.className =
+            "alert alert-info";
+
+        messageBox.textContent =
+            "Searching Telegram messages...";
+
+
+        resultsBox.classList.add("d-none");
+
+        resultsList.innerHTML = "";
+
+
+        try {
+
+            const params =
+                new URLSearchParams();
+
+            params.append(
+                "session_name",
+                sessionName
+            );
+
+            params.append(
+                "chat",
+                chat
+            );
+
+            params.append(
+                "keyword",
+                keyword
+            );
+
+            params.append(
+                "limit",
+                "100"
+            );
+
+
+            console.log(
+                "Searching:",
+                params.toString()
+            );
+
+
+            const response =
+                await fetch(
+                    "/search/messages?" +
+                    params.toString(),
+                    {
+                        method: "GET",
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "SEARCH RESPONSE:",
+                data
+            );
+            /* =========================
+               API ERROR
+            ========================= */
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    data.message ||
+                    "Search failed."
+                );
+            }
+
+
+            if (data.success === false) {
+
+                throw new Error(
+                    data.message ||
+                    "Search failed."
+                );
+            }
+
+
+            /* =========================
+               NO RESULTS
+            ========================= */
+
+            if (
+                !data.results ||
+                data.results.length === 0
+            ) {
+
+                messageBox.className =
+                    "alert alert-warning";
+
+                messageBox.innerHTML =
+                    '<i class="fa-solid fa-circle-info"></i> ' +
+                    'No messages found for "' +
+                    keyword +
+                    '".';
+
+                resultsBox.classList.add("d-none");
+
+                return;
+            }
+
+
+            /* =========================
+               SUCCESS
+            ========================= */
+
+            messageBox.className =
+                "alert alert-success";
+
+            messageBox.innerHTML =
+                '<i class="fa-solid fa-circle-check"></i> ' +
+                (
+                    data.count ||
+                    data.results.length
+                ) +
+                " message(s) found.";
+
+
+            resultsList.innerHTML = "";
+
+
+            data.results.forEach(function (item) {
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "col-12";
+
+
+                const sender =
+                    item.sender || "Unknown";
+
+
+                const date =
+                    item.date || "";
+
+
+                const text =
+                    item.text || "";
+
+
+                let linkHTML = "";
+
+
+                if (item.link) {
+
+                    linkHTML = `
+                        <a
+                            href="${item.link}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-sm btn-outline-info mt-3"
+                        >
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Open Message
+                        </a>
+                    ;`
+                }
+
+
+                card.innerHTML = `
+                    <div class="card-box">
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+
+                            <strong>
+                                <i class="fa-solid fa-user text-info"></i>
+                                ${sender}
+                            </strong>
+
+                            <small class="text-secondary">
+                                ${date}
+                            </small>
+
+                        </div>
+
+                        <div class="p-3 rounded bg-dark">
+                            ${text}
+                        </div>
+
+                        ${linkHTML}
+
+                    </div>
+                ;`
+
+
+                resultsList.appendChild(card);
+
+            });
+
+
+            resultsBox.classList.remove("d-none");
+
+
+        } catch (error) {
+
+            console.error(
+                "SEARCH ERROR:",
+                error
+            );
+
+
+            messageBox.className =
+                "alert alert-danger";
+
+            messageBox.innerHTML =
+                '<i class="fa-solid fa-circle-xmark"></i> ' +
+                error.message;
+
+
+            resultsBox.classList.add("d-none");
+
+
+        } finally {
+
+            searchButton.disabled = false;
+
+            searchButton.innerHTML =
+                '<i class="fa-solid fa-magnifying-glass"></i> Search Messages';
+
+        }
+
+    });
+
+});
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchButton = document.getElementById("searchMessagesBtn");
+
+    if (!searchButton) {
+        console.error("Search button NOT found");
+        return;
+    }
+
+    console.log("Search button found");
+
+    searchButton.addEventListener("click", async function () {
+
+        const accountElement =
+            document.getElementById("searchAccount");
+
+        const chatElement =
+            document.getElementById("searchChat");
+
+        const keywordElement =
+            document.getElementById("searchKeyword");
+
+        const messageBox =
+            document.getElementById("searchResultMessage");
+
+        const resultsBox =
+            document.getElementById("searchResults");
+
+        const resultsList =
+            document.getElementById("searchResultsList");
+
+
+        if (!accountElement ||
+            !chatElement ||
+            !keywordElement ||
+            !messageBox ||
+            !resultsBox ||
+            !resultsList) {
+
+            console.error("Search HTML elements are missing.");
+
+            alert("Search section HTML is incomplete.");
+
+            return;
+        }
+
+
+        const sessionName =
+            accountElement.value.trim();
+
+        const chat =
+            chatElement.value.trim();
+
+        const keyword =
+            keywordElement.value.trim();
+
+
+        if (!sessionName) {
+
+            messageBox.className =
+                "alert alert-warning";
+
+            messageBox.textContent =
+                "Please select a connected account.";
+
+            return;
+        }
+
+
+        if (!chat) {
+
+            messageBox.className =
+                "alert alert-warning";
+
+            messageBox.textContent =
+                "Please enter a Telegram group or channel.";
+
+            return;
+        }
+
+
+        if (!keyword) {
+
+            messageBox.className =
+                "alert alert-warning";
+
+            messageBox.textContent =
+                "Please enter a keyword.";
+
+            return;
+        }
+
+
+        searchButton.disabled = true;
+
+        searchButton.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Searching...';
+
+
+        messageBox.className =
+            "alert alert-info";
+
+        messageBox.textContent =
+            "Searching Telegram messages...";
+
+
+        resultsBox.classList.add("d-none");
+
+        resultsList.innerHTML = "";
+
+
+        try {
+
+            const params = new URLSearchParams();
+
+            params.append(
+                "session_name",
+                sessionName
+            );
+
+            params.append(
+                "chat",
+                chat
+            );
+
+            params.append(
+                "keyword",
+                keyword
+            );
+
+            params.append(
+                "limit",
+                "100"
+            );
+
+
+            const response = await fetch(
+                "/search/messages?" + params.toString(),
+                {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+
+            const data = await response.json();
+
+
+            console.log("SEARCH RESPONSE:", data);
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    data.message ||
+                    "Search failed."
+                );
+            }
+
+
+            if (data.success === false) {
+
+                throw new Error(
+                    data.message ||
+                    "Search failed."
+                );
+            }
+
+
+            if (!data.results ||
+                data.results.length === 0) {
+
+                messageBox.className =
+                    "alert alert-warning";
+
+                messageBox.innerHTML =
+                    '<i class="fa-solid fa-circle-info"></i> ' +
+                    'No messages found for "' +
+                    keyword +
+                    '".';
+
+                resultsBox.classList.add("d-none");
+                return;
+            }
+
+
+            messageBox.className =
+                "alert alert-success";
+
+            messageBox.innerHTML =
+                '<i class="fa-solid fa-circle-check"></i> ' +
+                (data.count || data.results.length) +
+                " message(s) found.";
+
+
+            data.results.forEach(function (item) {
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "col-12";
+
+
+                const sender =
+                    item.sender || "Unknown";
+
+                const date =
+                    item.date || "";
+
+                const text =
+                    item.text || "";
+
+
+                let linkHTML = "";
+
+
+                if (item.link) {
+
+                    linkHTML =` 
+                        <a
+                            href="${item.link}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-sm btn-outline-info mt-3"
+                        >
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            Open Message
+                        </a>
+                    ;`
+                }
+
+
+                card.innerHTML =` 
+                    <div class="card-box">
+
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+
+                            <strong>
+                                <i class="fa-solid fa-user text-info"></i>
+                                ${sender}
+                            </strong>
+
+                            <small class="text-secondary">
+                                ${date}
+                            </small>
+
+                        </div>
+
+                        <div class="p-3 rounded bg-dark">
+                            ${text}
+                        </div>
+
+                        ${linkHTML}
+
+                    </div>
+                ;`
+
+
+                resultsList.appendChild(card);
+
+            });
+
+
+            resultsBox.classList.remove("d-none");
+
+
+        } catch (error) {
+
+            console.error(
+                "SEARCH ERROR:",
+                error
+            );
+
+
+            messageBox.className =
+                "alert alert-danger";
+
+            messageBox.innerHTML =
+                '<i class="fa-solid fa-circle-xmark"></i> ' +
+                error.message;
+
+
+            resultsBox.classList.add("d-none");
+
+
+        } finally {
+
+            searchButton.disabled = false;
+
+            searchButton.innerHTML =
+                '<i class="fa-solid fa-magnifying-glass"></i> Search Messages';
+
+        }
+
+    });
+
+});
+
+
+
+/* =========================
+   EXTRACT LINKS
+========================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const extractButton =
+        document.getElementById("extractLinksBtn");
+
+    if (!extractButton) {
+        return;
+    }
+
+    extractButton.addEventListener("click", async function () {
+
+        const sessionName =
+            document.getElementById("extractAccount").value.trim();
+
+        const group =
+            document.getElementById("extractGroup").value.trim();
+
+        const limit =
+            document.getElementById("extractLimit").value;
+
+        const messageBox =
+            document.getElementById("extractResultMessage");
+
+        const resultsBox =
+            document.getElementById("extractResults");
+
+        const telegramList =
+            document.getElementById("telegramLinksList");
+
+        const whatsappList =
+            document.getElementById("whatsappLinksList");
+
+        const telegramCount =
+            document.getElementById("telegramLinksCount");
+
+        const whatsappCount =
+            document.getElementById("whatsappLinksCount");
+
+
+        /* =========================
+           VALIDATION
+        ========================= */
+
+        if (!sessionName) {
+
+            messageBox.className =
+                "alert alert-warning";
+
+            messageBox.innerHTML =
+                "Please select a connected account.";
+
+            resultsBox.classList.add("d-none");
+
+            return;
+        }
+
+
+        if (!group) {
+
+            messageBox.className =
+                "alert alert-warning";
+
+            messageBox.innerHTML =
+                "Please enter a Telegram group or channel.";
+
+            resultsBox.classList.add("d-none");
+
+            return;
+        }
+
+
+        /* =========================
+           LOADING
+        ========================= */
+
+        extractButton.disabled = true;
+
+        extractButton.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Extracting...';
+
+
+        messageBox.className =
+            "alert alert-info";
+
+        messageBox.innerHTML =
+            "Extracting links from Telegram messages...";
+
+
+        resultsBox.classList.add("d-none");
+
+
+        try {
+
+            const params =
+                new URLSearchParams();
+
+            params.append(
+                "session_name",
+                sessionName
+            );
+
+            params.append(
+                "group",
+                group
+            );
+
+            params.append(
+                "limit",
+                limit || "1000"
+            );
+
+
+            const response =
+                await fetch(
+                    "/extract/?" +
+                    params.toString()
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    "Failed to extract links."
+                );
+
+            }
+
+
+            if (!data.success) {
+
+                throw new Error(
+                    data.message ||
+                    "Failed to extract links."
+                );
+
+            }
+
+
+            /* =========================
+               GET RESULT
+            ========================= */
+
+            const result =
+                data.result || {};
+
+            const telegramLinks =
+                result.telegram_links || [];
+
+            const whatsappLinks =
+                result.whatsapp_links || [];
+
+
+            /* =========================
+               TELEGRAM LINKS
+            ========================= */
+
+            telegramList.innerHTML = "";
+
+            telegramCount.textContent =
+                telegramLinks.length;
+
+
+            if (telegramLinks.length === 0) {
+
+                telegramList.innerHTML =
+                    '<div class="text-secondary">' +
+                    'No Telegram links found.' +
+                    '</div>';
+
+            } else {
+
+                telegramLinks.forEach(function (link) {
+                    const item =
+                        document.createElement("div");
+
+                    item.className =
+                        "d-flex justify-content-between align-items-center mb-2 p-2 rounded bg-dark";
+
+
+                    item.innerHTML =
+
+                        '<span class="text-info text-truncate me-2">' +
+                        escapeHtml(link) +
+                        '</span>' +
+
+                        '<a href="' +
+                        encodeURI(link) +
+                        '" target="_blank" ' +
+                        'class="btn btn-sm btn-outline-info">' +
+
+                        '<i class="fa-solid fa-arrow-up-right-from-square"></i>' +
+
+                        ' Open' +
+
+                        '</a>';
+
+
+                    telegramList.appendChild(item);
+
+                });
+
+            }
+
+
+            /* =========================
+               WHATSAPP LINKS
+            ========================= */
+
+            whatsappList.innerHTML = "";
+
+            whatsappCount.textContent =
+                whatsappLinks.length;
+
+
+            if (whatsappLinks.length === 0) {
+
+                whatsappList.innerHTML =
+                    '<div class="text-secondary">' +
+                    'No WhatsApp links found.' +
+                    '</div>';
+
+            } else {
+
+                whatsappLinks.forEach(function (link) {
+
+                    const item =
+                        document.createElement("div");
+
+                    item.className =
+                        "d-flex justify-content-between align-items-center mb-2 p-2 rounded bg-dark";
+
+
+                    item.innerHTML =
+
+                        '<span class="text-success text-truncate me-2">' +
+                        escapeHtml(link) +
+                        '</span>' +
+
+                        '<a href="' +
+                        encodeURI(link) +
+                        '" target="_blank" ' +
+                        'class="btn btn-sm btn-outline-success">' +
+
+                        '<i class="fa-solid fa-arrow-up-right-from-square"></i>' +
+
+                        ' Open' +
+
+                        '</a>';
+
+
+                    whatsappList.appendChild(item);
+
+                });
+
+            }
+
+
+            /* =========================
+               SUCCESS
+            ========================= */
+
+            messageBox.className =
+                "alert alert-success";
+
+            messageBox.innerHTML =
+                '<i class="fa-solid fa-circle-check"></i> ' +
+
+                "Extraction completed successfully. " +
+
+                telegramLinks.length +
+                " Telegram link(s), " +
+
+                whatsappLinks.length +
+                " WhatsApp link(s) found.";
+
+
+            resultsBox.classList.remove("d-none");
+
+
+        } catch (error) {
+
+            console.error(
+                "EXTRACT LINKS ERROR:",
+                error
+            );
+
+
+            messageBox.className =
+                "alert alert-danger";
+
+            messageBox.innerHTML =
+                '<i class="fa-solid fa-circle-xmark"></i> ' +
+                escapeHtml(error.message);
+
+
+            resultsBox.classList.add("d-none");
+
+
+        } finally {
+
+            extractButton.disabled = false;
+
+            extractButton.innerHTML =
+                '<i class="fa-solid fa-link"></i> Extract Links';
+
+        }
+
+    });
+
+
+    /* =========================
+       SAFE HTML
+    ========================= */
+
+    function escapeHtml(value) {
+
+        const div =
+            document.createElement("div");
+
+        div.textContent =
+            value;
+
+        return div.innerHTML;
+
+    }
+
+});
+
+/* =====================================================
+   TELEGRAM LOGIN
+===================================================== */
+
+async function startTelegramLogin() {
+
+    console.log("START TELEGRAM LOGIN");
+
+    const accountInput =
+        document.getElementById("loginAccountId");
+
+    const statusBox =
+        document.getElementById("loginStatus");
+
+    const codeSection =
+        document.getElementById("codeSection");
+
+    const passwordSection =
+        document.getElementById("passwordSection");
+
+    const button =
+        document.querySelector(
+            'button[onclick="startTelegramLogin()"]'
+        );
+
+    const accountId =
+        accountInput
+            ? accountInput.value.trim()
+            : "";
+
+    if (!accountId) {
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-warning mt-3";
+
+            statusBox.textContent =
+                "Please enter Account ID.";
+
+            statusBox.classList.remove("d-none");
+        }
+
+        return;
+    }
+
+    if (button) {
+
+        button.disabled = true;
+
+        button.dataset.originalHtml =
+            button.innerHTML;
+
+        button.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Connecting...';
+    }
+
+    try {
+
+        if (codeSection) {
+            codeSection.classList.add("d-none");
+        }
+
+        if (passwordSection) {
+            passwordSection.classList.add("d-none");
+        }
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-info mt-3";
+
+            statusBox.textContent =
+                "Connecting to Telegram...";
+
+            statusBox.classList.remove("d-none");
+        }
+
+
+        const response =
+            await fetch(
+                "/login/start/" + accountId,
+                {
+                    method: "POST"
+                }
+            );
+
+
+        const result =
+            await getJsonResponse(response);
+
+
+        console.log(
+            "LOGIN START:",
+            result
+        );
+
+
+        /* =========================
+           CONNECTED
+        ========================= */
+
+        if (result.status === "connected") {
+
+            if (statusBox) {
+
+                statusBox.className =
+                    "alert alert-success mt-3";
+
+                statusBox.textContent =
+                    result.message ||
+                    "Telegram account connected successfully.";
+            }
+
+            setTimeout(function () {
+
+                location.reload();
+
+            }, 1000);
+
+            return;
+        }
+
+
+        /* =========================
+           CODE REQUIRED
+        ========================= */
+
+        if (result.status === "code_required") {
+
+            if (statusBox) {
+
+                statusBox.className =
+                    "alert alert-warning mt-3";
+
+                statusBox.textContent =
+                    result.message ||
+                    "Verification code sent to Telegram.";
+            }
+
+            if (codeSection) {
+
+                codeSection.classList.remove("d-none");
+            }
+
+            const codeInput =
+                document.getElementById(
+                    "telegramCode"
+                );
+
+            if (codeInput) {
+
+                codeInput.focus();
+            }
+
+            return;
+        }
+
+
+        /* =========================
+           PASSWORD REQUIRED
+        ========================= */
+
+        if (result.status === "password_required") {
+
+            if (statusBox) {
+
+                statusBox.className =
+                    "alert alert-warning mt-3";
+
+                statusBox.textContent =
+                    result.message ||
+                    "Telegram 2FA password required.";
+            }
+
+            if (passwordSection) {
+
+                passwordSection.classList.remove("d-none");
+            }
+
+            return;
+        }
+
+
+        throw new Error(
+            result.message ||
+            "Unexpected login response."
+        );
+
+
+    } catch (error) {
+        console.error(
+            "START LOGIN ERROR:",
+            error
+        );
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-danger mt-3";
+
+            statusBox.textContent =
+                error.message ||
+                "Telegram login failed.";
+
+            statusBox.classList.remove("d-none");
+        }
+
+    } finally {
+
+        if (button) {
+
+            button.disabled = false;
+
+            if (button.dataset.originalHtml) {
+
+                button.innerHTML =
+                    button.dataset.originalHtml;
+            }
+        }
+    }
+}
+
+
+/* =====================================================
+   VERIFY TELEGRAM CODE
+===================================================== */
+
+async function verifyTelegramCode() {
+
+    console.log("VERIFY TELEGRAM CODE");
+
+    const accountInput =
+        document.getElementById(
+            "loginAccountId"
+        );
+
+    const codeInput =
+        document.getElementById(
+            "telegramCode"
+        );
+
+    const statusBox =
+        document.getElementById(
+            "loginStatus"
+        );
+
+    const codeSection =
+        document.getElementById(
+            "codeSection"
+        );
+
+    const passwordSection =
+        document.getElementById(
+            "passwordSection"
+        );
+
+    const button =
+        document.querySelector(
+            'button[onclick="verifyTelegramCode()"]'
+        );
+
+
+    const accountId =
+        accountInput
+            ? accountInput.value.trim()
+            : "";
+
+    const code =
+        codeInput
+            ? codeInput.value.trim()
+            : "";
+
+
+    if (!accountId) {
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-warning mt-3";
+
+            statusBox.textContent =
+                "Please enter Account ID.";
+
+            statusBox.classList.remove("d-none");
+        }
+
+        return;
+    }
+
+
+    if (!code) {
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-warning mt-3";
+
+            statusBox.textContent =
+                "Please enter Telegram verification code.";
+
+            statusBox.classList.remove("d-none");
+        }
+
+        return;
+    }
+
+
+    if (button) {
+
+        button.disabled = true;
+
+        button.dataset.originalHtml =
+            button.innerHTML;
+
+        button.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+    }
+
+
+    try {
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-info mt-3";
+
+            statusBox.textContent =
+                "Verifying Telegram code...";
+
+            statusBox.classList.remove("d-none");
+        }
+
+
+        const response =
+            await fetch(
+                "/login/code/" + accountId,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            code: code
+                        })
+                }
+            );
+
+
+        const result =
+            await getJsonResponse(
+                response
+            );
+
+
+        console.log(
+            "LOGIN CODE:",
+            result
+        );
+
+
+        /* =========================
+           CONNECTED
+        ========================= */
+
+        if (result.status === "connected") {
+
+            if (statusBox) {
+
+                statusBox.className =
+                    "alert alert-success mt-3";
+
+                statusBox.textContent =
+                    result.message ||
+                    "Telegram account connected successfully.";
+            }
+
+            setTimeout(function () {
+
+                location.reload();
+
+            }, 1000);
+
+            return;
+        }
+
+
+        /* =========================
+           PASSWORD REQUIRED
+        ========================= */
+
+        if (
+            result.status ===
+            "password_required"
+        ) {
+            if (statusBox) {
+
+                statusBox.className =
+                    "alert alert-warning mt-3";
+
+                statusBox.textContent =
+                    result.message ||
+                    "Two-step verification password required.";
+            }
+
+
+            if (codeSection) {
+
+                codeSection.classList.add(
+                    "d-none"
+                );
+            }
+
+
+            if (passwordSection) {
+
+                passwordSection.classList.remove(
+                    "d-none"
+                );
+            }
+
+
+            return;
+        }
+
+
+        throw new Error(
+            result.message ||
+            "Verification failed."
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "VERIFY CODE ERROR:",
+            error
+        );
+
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-danger mt-3";
+
+            statusBox.textContent =
+                error.message ||
+                "Verification failed.";
+
+            statusBox.classList.remove(
+                "d-none"
+            );
+        }
+
+
+    } finally {
+
+        if (button) {
+
+            button.disabled = false;
+
+            if (button.dataset.originalHtml) {
+
+                button.innerHTML =
+                    button.dataset.originalHtml;
+            }
+        }
+    }
+}
+
+
+/* =====================================================
+   VERIFY TELEGRAM PASSWORD
+===================================================== */
+
+async function verifyTelegramPassword() {
+
+    console.log(
+        "VERIFY TELEGRAM PASSWORD"
+    );
+
+
+    const accountInput =
+        document.getElementById(
+            "loginAccountId"
+        );
+
+    const passwordInput =
+        document.getElementById(
+            "telegramPassword"
+        );
+
+    const statusBox =
+        document.getElementById(
+            "loginStatus"
+        );
+
+    const passwordSection =
+        document.getElementById(
+            "passwordSection"
+        );
+
+    const button =
+        document.querySelector(
+            'button[onclick="verifyTelegramPassword()"]'
+        );
+
+
+    const accountId =
+        accountInput
+            ? accountInput.value.trim()
+            : "";
+
+    const password =
+        passwordInput
+            ? passwordInput.value
+            : "";
+
+
+    if (!accountId) {
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-warning mt-3";
+
+            statusBox.textContent =
+                "Please enter Account ID.";
+
+            statusBox.classList.remove(
+                "d-none"
+            );
+        }
+
+        return;
+    }
+
+
+    if (!password) {
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-warning mt-3";
+
+            statusBox.textContent =
+                "Please enter Telegram 2FA password.";
+
+            statusBox.classList.remove(
+                "d-none"
+            );
+        }
+
+        return;
+    }
+
+
+    if (button) {
+
+        button.disabled = true;
+
+        button.dataset.originalHtml =
+            button.innerHTML;
+
+        button.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+    }
+
+
+    try {
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-info mt-3";
+
+            statusBox.textContent =
+                "Verifying 2FA password...";
+
+            statusBox.classList.remove(
+                "d-none"
+            );
+        }
+
+
+        const response =
+            await fetch(
+                "/login/password/" + accountId,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            password: password
+                        })
+                }
+            );
+
+
+        const result =
+            await getJsonResponse(
+                response
+            );
+            console.log(
+            "LOGIN PASSWORD:",
+            result
+        );
+
+
+        /* =========================
+           CONNECTED
+        ========================= */
+
+        if (result.status === "connected") {
+
+            if (statusBox) {
+
+                statusBox.className =
+                    "alert alert-success mt-3";
+
+                statusBox.textContent =
+                    result.message ||
+                    "Telegram account connected successfully.";
+            }
+
+
+            setTimeout(function () {
+
+                location.reload();
+
+            }, 1000);
+
+
+            return;
+        }
+
+
+        /* =========================
+           PASSWORD REQUIRED AGAIN
+        ========================= */
+
+        if (
+            result.status ===
+            "password_required"
+        ) {
+
+            if (statusBox) {
+
+                statusBox.className =
+                    "alert alert-danger mt-3";
+
+                statusBox.textContent =
+                    result.message ||
+                    "Incorrect Telegram 2FA password.";
+
+                statusBox.classList.remove(
+                    "d-none"
+                );
+            }
+
+
+            if (passwordSection) {
+
+                passwordSection.classList.remove(
+                    "d-none"
+                );
+            }
+
+
+            return;
+        }
+
+
+        throw new Error(
+            result.message ||
+            "Password verification failed."
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "VERIFY PASSWORD ERROR:",
+            error
+        );
+
+
+        if (statusBox) {
+
+            statusBox.className =
+                "alert alert-danger mt-3";
+
+            statusBox.textContent =
+                error.message ||
+                "2FA verification failed.";
+
+            statusBox.classList.remove(
+                "d-none"
+            );
+        }
+
+
+    } finally {
+
+        if (button) {
+
+            button.disabled = false;
+
+            if (button.dataset.originalHtml) {
+
+                button.innerHTML =
+                    button.dataset.originalHtml;
+            }
+        }
+    }
+}
+
+
+/* =====================================================
+   EXPOSE FUNCTIONS TO HTML onclick
+===================================================== */
+
+window.startTelegramLogin =
+    startTelegramLogin;
+
+window.verifyTelegramCode =
+    verifyTelegramCode;
+
+window.verifyTelegramPassword =
+    verifyTelegramPassword;
+
+
+console.log(
+    "Telegram Login initialized successfully."
+);
+
+/* =====================================================
+   SAVE SETTINGS
+===================================================== */
+
+const saveSettingsBtn =
+    document.getElementById("saveSettingsBtn");
+
+if (saveSettingsBtn) {
+
+    saveSettingsBtn.addEventListener(
+        "click",
+        function () {
+
+            const settingsInputs =
+                document.querySelectorAll(
+                    "#settings input"
+                );
+
+            const applicationName =
+                settingsInputs[0]
+                    ? settingsInputs[0].value.trim()
+                    : "Telegram Manager";
+
+            const maxAccounts =
+                settingsInputs[1]
+                    ? settingsInputs[1].value
+                    : "50";
+
+
+            /* =========================
+               VALIDATION
+            ========================= */
+
+            if (!applicationName) {
+
+                alert(
+                    "Please enter application name."
+                );
+
+                return;
+            }
+
+
+            if (!maxAccounts) {
+
+                alert(
+                    "Please enter maximum accounts."
+                );
+
+                return;
+            }
+
+
+            const max =
+                Number(maxAccounts);
+
+
+            if (
+                isNaN(max) ||
+                max < 1 ||
+                max > 50
+            ) {
+
+                alert(
+                    "Maximum accounts must be between 1 and 50."
+                );
+
+                return;
+            }
+
+
+            /* =========================
+               LOADING
+            ========================= */
+
+            const originalHtml =
+                this.innerHTML;
+
+            this.disabled = true;
+
+            this.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+
+            try {
+
+                /* =========================
+                   SAVE LOCAL SETTINGS
+                ========================= */
+
+                localStorage.setItem(
+                    "telegramManagerAppName",
+                    applicationName
+                );
+
+                localStorage.setItem(
+                    "telegramManagerMaxAccounts",
+                    String(max)
+                );
+
+
+                /* =========================
+                   UPDATE LOGO
+                ========================= */
+
+                const logo =
+                    document.querySelector(
+                        ".logo"
+                    );
+
+                if (logo) {
+
+                    logo.innerHTML =
+                        '<i class="fa-brands fa-telegram"></i> ' +
+                        applicationName;
+
+                }
+
+
+                /* =========================
+                   SUCCESS
+                ========================= */
+
+                alert(
+                    "Settings saved successfully."
+                );
+
+
+                console.log(
+                    "SETTINGS SAVED:",
+                    {
+                        applicationName:
+                            applicationName,
+
+                        maxAccounts:
+                            max
+                    }
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "SETTINGS ERROR:",
+                    error
+                );
+
+                alert(
+                    "Failed to save settings."
+                );
+
+
+            } finally {
+
+                this.disabled = false;
+
+                this.innerHTML =
+                    originalHtml;
+
+            }
+
+        }
+    );
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
+ 
